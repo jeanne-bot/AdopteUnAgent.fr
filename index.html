@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AdopteUnAgent.fr — fun landing</title>
+    <meta name="description" content="AdopteUnAgent.fr — Envie de fun ? de délire ? et plus si affinités." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      :root { --blue:#1679C5; --ink:#0F2A45; --sun:#FFB703; --sun2:#FF9F1C; --lime:#27C77B; --hot:#FF7A59; }
+      body { background: var(--blue); color:#fff; }
+      @keyframes float { 0%{transform:translateY(0)} 50%{transform:translateY(-12px)} 100%{transform:translateY(0)} }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useMemo } = React;
+      function App(){ const [stage,setStage]=useState("form");
+        const [form,setForm]=useState({nom:"",prenom:"",age:"",genre:""});
+        const [majeur,setMajeur]=useState(false); const [touche,setTouche]=useState(false);
+        const ageNum=useMemo(()=>Number(form.age||0),[form.age]);
+        const ageOk=majeur && ageNum>=18; const formOk=form.nom && form.prenom && form.genre && ageOk;
+        function submit(e){ e.preventDefault(); if(!formOk) return; setStage("overload"); }
+        return (<div className="min-h-screen text-white overflow-hidden relative">
+          <Decor/>
+          {stage==="form" ? <Landing form={form} setForm={setForm} majeur={majeur} setMajeur={setMajeur}
+            touche={touche} setTouche={setTouche} formOk={formOk} ageOk={ageOk} onSubmit={submit}/> 
+            : <Overload onRetry={()=>setStage("form")}/>}
+        </div>);
+      }
+      function Landing({form,setForm,majeur,setMajeur,touche,setTouche,formOk,ageOk,onSubmit}){
+        return (<div className="relative z-10 mx-auto max-w-5xl px-6 py-12">
+          <header className="text-center">
+            <Badge>Hot!</Badge>
+            <h1 className="mt-2 text-4xl sm:text-5xl md:text-6xl font-black tracking-tight"
+              style={{fontFamily:'Luckiest Guy, Fredoka, system-ui',textShadow:'0 3px 0 rgba(0,0,0,.25), 0 6px 12px rgba(0,0,0,.25)'}}>
+              Bienvenue sur <span className="text-[#FFDC5C] drop-shadow-[0_3px_0_rgba(0,0,0,.4)]">AdopteUnAgent.fr</span>
+            </h1>
+            <p className="mt-4 text-lg md:text-xl font-semibold text-[#0F2A45]/90 bg-white/10 inline-block px-4 py-2 rounded-2xl">
+              Envie de fun ? de délire ? et plus si affinités 😉
+            </p>
+          </header>
+          <main className="mt-10 grid md:grid-cols-2 gap-8 items-start">
+            <div className="bg-[#0F2A45]/20 border-4 border-[#FFB703] rounded-3xl p-6 shadow-[0_8px_0_#0F2A45]">
+              <h2 className="text-2xl font-extrabold mb-4" style={{fontFamily:'Fredoka, system-ui'}}>Tes infos</h2>
+              <form onSubmit={onSubmit} className="space-y-4">
+                <Input label="Nom" placeholder="Doe" value={form.nom} onChange={(v)=>setForm(f=>({...f,nom:v}))}/>
+                <Input label="Prénom" placeholder="Jane" value={form.prenom} onChange={(v)=>setForm(f=>({...f,prenom:v}))}/>
+                <Input type="number" label="Âge" placeholder="18" min={0} value={form.age} onChange={(v)=>setForm(f=>({...f,age:v}))}/>
+                <Select label="Genre" value={form.genre} onChange={(v)=>setForm(f=>({...f,genre:v}))}
+                  options={[{value:'Femme',label:'Femme'},{value:'Homme',label:'Homme'},{value:'Non-binaire',label:'Non-binaire'},{value:'Je préfère ne pas dire',label:'Je préfère ne pas dire'}]}/>
+                <label className="flex items-start gap-3 rounded-2xl bg-white/10 py-3 px-4">
+                  <input type="checkbox" className="mt-1 h-5 w-5" checked={majeur} onChange={e=>setMajeur(e.target.checked)}/>
+                  <span className="leading-tight"><b>-18 ans interdit</b> — je confirme avoir 18 ans ou plus.</span>
+                </label>
+                {!ageOk && <p className="text-sm text-yellow-200">⚠️ Accès réservé aux personnes majeures.</p>}
+                <button type="submit" disabled={!formOk} onMouseDown={()=>setTouche(true)}
+                  className="w-full select-none rounded-2xl py-3 text-lg font-extrabold transition active:translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                  style={{background:'linear-gradient(180deg,#FFC83D,#FF9F1C)',color:'#102A43',boxShadow:touche?'0 4px 0 #CC7A00':'0 10px 0 #CC7A00'}}>
+                  Entrer sur le site 🚧
+                </button>
+              </form>
+            </div>
+            <aside className="relative">
+              <PromoCard title="Attention chaud devant" subtitle="Chantier de love en cours" icon="🚧"/>
+              <div className="mt-6 bg-[#0F2A45]/20 rounded-3xl p-5 border-4 border-[#27C77B]">
+                <ul className="grid gap-3 text-base font-semibold">
+                  <li>🕶️ Vibes fun & look fluo</li>
+                  <li>💛 Casques jaunes mais cœur tendre</li>
+                  <li>💬 Matchs et papotages en toute bienveillance</li>
+                </ul>
+              </div>
+            </aside>
+          </main>
+          <footer className="mt-10 text-center text-sm opacity-80">
+            © {new Date().getFullYear()} AdopteUnAgent.fr — C’est chaud mais c’est safe 🔥
+          </footer>
+        </div>);
+      }
+      function Overload({onRetry}){
+        return (<div className="relative z-10 mx-auto max-w-3xl px-6 py-16 text-center">
+          <h2 className="text-5xl md:text-6xl font-black" style={{fontFamily:'Luckiest Guy, Fredoka, system-ui', textShadow:'0 3px 0 rgba(0,0,0,.35)'}}>Erreur 404 !</h2>
+          <p className="mt-3 text-xl font-bold">Site surchargé ! Nos agents draguent déjà trop fort 💥</p>
+          <p className="mt-2 opacity-90">Reviens un peu plus tard… ou retente tout de suite :</p>
+          <button onClick={onRetry} className="mt-6 inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-lg font-extrabold"
+            style={{background:'linear-gradient(180deg,#27C77B,#12A35C)', boxShadow:'0 10px 0 #0B6B3B', color:'#0F2A45'}}>
+            ↩️ Revenir à l’accueil
+          </button>
+          <div className="mt-10 grid grid-cols-3 gap-4">
+            {Array.from({length:6}).map((_,i)=> <Sign key={i} label={i%2?'WOW':'ATTENTION'}/>)}
+          </div>
+        </div>);
+      }
+      function Input({label,value,onChange,type='text',placeholder,min}){
+        return (<label className="block">
+          <span className="mb-1 block text-sm font-bold uppercase tracking-wide opacity-90">{label}</span>
+          <input type={type} min={min} value={value} placeholder={placeholder} onChange={e=>onChange(e.target.value)}
+            className="w-full rounded-2xl bg-white text-[#0F2A45] px-4 py-3 font-semibold outline-none focus:ring-4 focus:ring-[#FFB703]/60"/>
+        </label>);
+      }
+      function Select({label,value,onChange,options}){
+        return (<label className="block">
+          <span className="mb-1 block text-sm font-bold uppercase tracking-wide opacity-90">{label}</span>
+          <div className="relative">
+            <select value={value} onChange={e=>onChange(e.target.value)}
+              className="w-full appearance-none rounded-2xl bg-white text-[#0F2A45] px-4 py-3 font-semibold outline-none focus:ring-4 focus:ring-[#27C77B]/60">
+              <option value="" disabled>— Sélectionner —</option>
+              {options.map(o=> <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+            <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#0F2A45]">▾</div>
+          </div>
+        </label>);
+      }
+      function Badge({children}){ return (<span className="inline-block rounded-full bg-[#FF7A59] px-3 py-1 text-sm font-extrabold shadow-[0_6px_0_#B9472D]">{children}</span>); }
+      function PromoCard({title,subtitle,icon}){ return (
+        <div className="relative rounded-3xl bg-[#FEEA9A] text-[#0F2A45] p-6 shadow-[0_10px_0_#CDAE44] border-8 border-[#2DBF75]">
+          <div className="absolute -top-6 -left-6 -rotate-6 select-none text-5xl">{icon}</div>
+          <h3 className="text-2xl font-black uppercase" style={{fontFamily:'Luckiest Guy, Fredoka, system-ui'}}>{title}</h3>
+          <p className="mt-2 font-semibold">{subtitle}</p>
+        </div>); }
+      function Sign({label}){ return (<div className="rounded-2xl bg-[#0F2A45]/20 border-4 border-[#FFB703] py-6 font-extrabold text-xl">{label} ⚠️</div>); }
+      function Decor(){
+        const shapes=['⭐','✨','🎉','💛','🟡','🟢','🔷','🟦','🧡'];
+        return (<div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          {Array.from({length:28}).map((_,i)=>{
+            const top=Math.random()*100, left=Math.random()*100, dur=8+Math.random()*8, delay=Math.random()*-10, rotate=Math.random()*40-20, scale=0.8+Math.random()*1.4;
+            const style={top:top+'%', left:left+'%', rotate:rotate+'deg', animationDuration:dur+'s', animationDelay:delay+'s', fontSize:Math.round(16*scale)+'px', opacity:.5};
+            const content=shapes[i%shapes.length];
+            return <div key={i} className="absolute" style={style}>{content}</div>;
+          })}
+        </div>);
+      }
+      ReactDOM.render(<App/>, document.getElementById('root'));
+    </script>
+  </body>
+</html>
